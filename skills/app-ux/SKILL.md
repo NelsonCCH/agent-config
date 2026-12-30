@@ -1,6 +1,6 @@
 ---
 name: app-ux
-description: How to make an app's screens work the way its user works, without Nelson having to name every button - derive screens, navigation and interactions from the user's tasks (role-play the user step by step), give every object and list the standard actions people expect (edit, delete with undo, reorder, favourite, sort, filter, collapse, search), pick a UI component kit instead of hand-writing widgets, prototype the main flows clickable before the backend is wired, walk them with a fresh agent playing the user, and check layouts automatically before Nelson ever playtests. Use when planning, building, changing or reviewing the screens, pages, forms, lists, menus or flows of any app or tool a person operates (web, desktop, phone, internal tool, dashboard with controls); when choosing a frontend stack; when Nelson says "it's not easy to use", "not 順手", "missing obvious functions", "UAT", "playtest", "UX", "workflow", "layout is off", "table or list", "menu on the left or top"; and before showing him any screen. Covers function and flow; for visual style use design-language.
+description: How to make an app's screens work the way its user works, without Nelson having to name every button - derive screens, navigation and interactions from the user's tasks (role-play the user step by step), give every object and list the standard actions people expect (edit, delete with undo, reorder, favourite, sort, filter, collapse, search), make phone and home-screen web apps behave like native iOS apps by default, find a mature UI library before hand-writing widgets or CSS, prototype the main flows clickable before the backend is wired, walk them with a fresh agent playing the user, and check layouts automatically before Nelson ever playtests. Use when planning, building, changing or reviewing the screens, pages, forms, lists, menus or flows of any app or tool a person operates (web, desktop, phone, internal tool, dashboard with controls); when choosing a frontend stack; when Nelson says "it's not easy to use", "not 順手", "missing obvious functions", "UAT", "playtest", "UX", "workflow", "layout is off", "table or list", "menu on the left or top"; and before showing him any screen. Covers function and flow; for visual style use design-language.
 ---
 
 # App UX: design from the user's work, not from the spec
@@ -77,14 +77,45 @@ procedure, and name it in your notes so the next agent knows what was done. A na
 Models cannot reliably judge layout from a screenshot (spatial reasoning, visual grounding): use the automated
 layout checks for what is measurable, and Nelson's eye for the rest.
 
-## Stack: decide the component kit at the Shape layer
+## Phone apps: native iOS behaviour by default (Nelson, 2026-12-30)
 
-Never hand-write tables, dialogs, menus, tabs, date pickers or toasts. Pick a mature kit when the platform is chosen
-(`project-method` layer 4) and list it in `ARCHITECTURE.md`. For a React app the default is **shadcn/ui** (Radix
-primitives with Tailwind; the most common kit in AI-built apps, so models write it well) plus **TanStack Table** for
-any data table (sort, filter, column sizing, pagination). **Mantine** is the alternative when one dependency with
-everything built in is preferred. Other frameworks: their equivalent best-known kit. Visual style on top of the kit
-comes from `design-language`.
+He and his wife both use iPhones, and iOS habits are what they find easiest to use and look at. So any app used on a
+phone (home-screen web app, PWA, responsive web app) follows iOS conventions and Apple's Human Interface Guidelines
+without asking: where buttons go, how to go back, tabs, sheets, lists, gestures, and a well-designed home-screen icon. Read
+`design-language/references/native-app-look.md` before the first screen. Not for TV screens, a game's play area, or
+desktop work tools; an app used on both gets iOS on the phone and a proper wide layout on the desktop.
+
+## Stack: find a mature UI library before hand-writing
+
+Agents drift into hand-writing all the HTML, CSS and JavaScript. Every home-made layout or widget brings bugs a mature
+library solved long ago, and costs tokens to fix and Nelson's time to test. Choose the library when the platform is
+chosen (`project-method` layer 4) and list it in `ARCHITECTURE.md`. For an existing app, use the library it has;
+do not swap libraries or convert a hand-written app unasked, but propose it when layout bugs keep coming back.
+
+**No library is fixed here, on purpose:** the best one changes within months. For each new app, search for the current
+options and check their own docs and latest releases, then recommend one. Judge by:
+- **It covers what makes the app feel right on its main device.** On a phone that is navigation, not buttons: tab bar,
+  page push, swipe back from the edge, large titles, bottom sheets, safe areas. A styling-only library leaves exactly
+  the hard parts to be hand-made.
+- **Maintained:** recent releases, works with the framework version in use, looks like current iOS.
+- **The model writes it well:** good docs, wide use, typed.
+- **Fits the job:** a data-heavy desktop tool needs a real table component (sort, filter, column sizing) most.
+
+What past projects showed (evidence, not a default; check it again):
+- Ionic React 9: has the whole iOS navigation; used in Crochet, home-control, Poker Play History, Big TV.
+- Konsta UI 5: closer to the iOS 26 look, but styling only, no navigation; used in Heads Up Poker.
+- shadcn/ui with TanStack Table: good for desktop tools. On a phone it has no iOS navigation, so home-control had to
+  hand-build tabs, page changes and sheets, and was then rebuilt on Ionic (2026-12-29).
+
+**Before hand-writing any widget, layout or CSS effect, go down this list and stop at the first that works:**
+1. A component or option of the library in use.
+2. Its theme settings or variables.
+3. Another mature library for that one thing (charts, drag and drop, gestures, animation).
+4. A built-in browser feature (`<dialog>`, scroll snap, view transitions).
+5. Hand-written, for what is truly special to this app, with one line in the code saying why.
+
+Do not fight the library with piles of overrides: if it needs that, it is the wrong component or the wrong library.
+Visual style on top of the library comes from `design-language`.
 
 ## The bar
 
@@ -93,8 +124,9 @@ product ideas and taste. Count generic misses in his first session as the measur
 
 ## Scale down
 
-- A one-screen tool or a single-file HTML app: skip the prototype loop and the kit (the house rules in
-  `design-language` apply); still write the jobs, apply the baseline checklist and walk it once.
+- A one-screen tool or a single-file HTML app: skip the prototype loop; still write the jobs, apply the baseline
+  checklist and walk it once. A new one still uses a library, bundled into the one file by the build so it works
+  offline; hand-writing is fine only when the page has almost no controls. House rules: `design-language`.
 - A screen that only shows data (no actions): the list and text rules of the checklist only.
 - Never for pages that are documents to read (reports, explainers): those follow `design-language`.
 

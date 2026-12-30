@@ -1,9 +1,9 @@
 # Native app look: a web app that feels like a good iOS app, not an HTML toy
 
-One of the directions Nelson can pick. **Use it when** he says "iOS app feel", "like a real app", "native", "app 質感", or
-complains that a web app looks like an HTML mini-game; and offer it as one candidate for any phone-first app of his with
-ordinary content (records, lists, shops, trackers). **Not for** games, posters, TV screens, or an app where he picked a
-gallery style. For a desktop work tool (tables, editors), take the principles and use the UI kit's own layout (`app-ux`).
+**The default for every app used on a phone** (Nelson, 2026-12-30: he and his wife use iPhones, and he was tired of
+asking for it each time). Do not wait for him to say "iOS" or "native", and do not run a gallery round first. If he picks
+a gallery style for an app, that style changes the look only; the behaviour below stays. **Not for** games' play areas,
+posters or TV screens. For a desktop work tool (tables, editors), take the principles and use the UI kit's own layout (`app-ux`).
 
 Source: the Sakewa app (`C:/Users/Nelson/Documents/GitHub/Sakewa app`, 2026-12-22), which he called 似樣 for its texture, tabs and screens. He chose it by eye in the
 third round. Round 1 (ink wash, sake label, a cartoon frog pond) and round 2 (two flat "clean" styles with grey boxes
@@ -26,11 +26,18 @@ guide. Apple's Human Interface Guidelines were read on 2026-12-23 for the number
 5. **Screens were approved before code.** Three to five still screens with real content, chosen by eye, became the
    baseline; every later screen followed them. Do the same: this step matters as much as the style.
 
-## Start from the starter
+## Build it on a library, not by hand
 
-`assets/native-app/native-app.css` (tokens and parts, light and dark) and `demo.html` (three screens with working tabs, a
-segment and a sheet; open it in a browser). Copy the CSS, set `--accent`, then build with the project's own framework.
-With a component kit, map the tokens onto the kit instead; the kit keeps its keyboard and focus behaviour.
+Choose a current, mature library that brings iOS navigation and controls (`app-ux` "Stack" says how), and set its accent
+and theme variables from this page. Where the library already has an iOS version of a part, keep the library's sizes and
+motion; the measures and rules below decide only what it leaves open.
+
+**For questions this page does not answer, read Apple's guidelines, not memory.** They change yearly. The normal pages
+need JavaScript, but each has a text version: add `.md`, for example
+`https://developer.apple.com/design/human-interface-guidelines/sheets.md` (also `tab-bars.md`, `toolbars.md`...).
+
+`assets/native-app/native-app.css` and `demo.html` are a hand-made sample from before this rule: use them to see the
+target look, and copy them only where a library truly cannot be used.
 
 ## Measures
 
@@ -63,7 +70,7 @@ With a component kit, map the tokens onto the kit instead; the kit keeps its key
 - **Feedback:** pressed things dim at once; a short toast with undo rather than "are you sure"; the browser's own
   `alert`, `confirm` and unstyled controls never appear.
 - **Motion:** a sheet slides up, a detail page comes from the right and leaves the same way, 0.3 to 0.4 s, nothing bounces
-  for show. The starter has the sheet's motion only; do page motion with the View Transitions API or the framework's router.
+  for show. Use the library's own page and sheet motion; the View Transitions API only where it has none.
   It honours reduced motion; the app's settings need a motion switch that puts `data-motion="on"` on `<html>` (his
   Windows has motion turned off).
 - **Icons:** one line-icon family, one stroke width, about 24 px.
@@ -75,10 +82,34 @@ With a component kit, map the tokens onto the kit instead; the kit keeps its key
 - `100dvh`, not `100vh`. No sideways page scroll. Tap highlight off; hover effects only under `@media (hover: hover)`.
 - Keep the scroll position when he goes back. Give every main screen its own address, so back works. With hash
   addresses write `#/today`, not `#today`, or the browser jumps to the element of that name.
-- `theme-color`, an app icon, and a manifest with `display: standalone`, so it opens without the browser's bars.
+- **Whatever covers the page is one step of going back.** Swiping back from the edge (or Back) with a sheet or dialog open
+  must close only that sheet, not leave the page beneath it. Ionic did not do this by itself; solve it once for all
+  overlays, as in `Project Crochet/app/src/parts/over.ts`.
+- **Opening from a notification** must land on the page the notification names. Ionic took such an address for a "back"
+  and could show the wrong page (home-control, 2026-12-29); test it.
+- `theme-color`, a designed home-screen icon (next section), and a manifest with `display: standalone`, so it opens without the browser's bars.
   (A single-file app cannot carry a manifest: use the `apple-mobile-web-app-*` meta tags.)
 - Wide window (he also uses half-width, full-width and a portrait monitor): the tabs become a sidebar and lists become
   columns. A phone column alone in the middle of a wide window is acceptable only for a phone-only demo; say so.
+
+## The home-screen icon
+
+Nelson and his wife open these apps from the iPhone home screen, so the icon is what they see most. Every such app ships
+with a designed one, unasked: **simple first, with a little design in it** (his words, 2026-12-30). Never the
+framework's default, a screenshot of the page, or an emoji.
+
+- **One idea:** the one object or shape that says what the app is for, made of a few filled shapes, large and centred on
+  a plain colour or a soft gradient. Give it one small twist that makes it this app's own. No words, no photo, no thin
+  lines, no interface parts, no added gloss or shadow (HIG `app-icons.md`; iOS adds its own effects).
+- **Fits the app:** its accent colour and character, but easy to tell from his other apps' icons on the same screen.
+- **He picks by eye:** show three or four different ideas at real size (about 60 pt) on a mock home screen among other
+  icons, light and dark. Show them with the first screens, not as a separate round.
+- **How:** draw it as an SVG and export PNGs; use the `image-gen` skill when the idea needs richer drawing.
+- **Files:** `<link rel="apple-touch-icon">` to a 180 x 180 PNG, square, full-bleed and opaque (iOS rounds the corners;
+  transparency can turn black), and 192 and 512 PNGs in the manifest. Set a short name that is not cut off
+  under the icon. A single-file app inlines the touch icon as a `data:` URL.
+- An icon already on a home screen usually does not change after an update: tell him to remove the app and add it again,
+  and first check that nothing kept only on the phone would be lost.
 
 ## Signs that it has turned into a toy (look for these in the screenshots)
 
@@ -95,8 +126,9 @@ from the App Store? Then the usual checks in `verification.md`.
 ## Brief for an agent that cannot load this skill
 
 > Build this as a phone-first web app that looks and behaves like a well-made native iOS app, not a web page or an HTML
-> mini-game. Follow iOS habits: large titles, floating translucent tab bar, grouped lists, bottom sheets, segmented
-> controls. System font, light grey ground, white cards without borders, one accent colour. Let real photos of
+> mini-game. Use a current, mature UI library with iOS navigation and controls; do not hand-write widgets or layout CSS
+> the library already has. Follow Apple's Human Interface Guidelines and iOS habits: large titles, floating translucent
+> tab bar, grouped lists, bottom sheets, segmented controls. Give it a simple, well-designed home-screen icon. System font, light grey ground, white cards without borders, one accent colour. Let real photos of
 > the things carry each screen (without photos: one consistent set of drawings, or the app's own data shown large); no
 > emoji, gradients, mascot scenes or placeholder boxes. Touch targets 44 px or more, safe
 > areas respected, dark mode supported. First show me 3 to 5 still screens with real content; write app code only after I

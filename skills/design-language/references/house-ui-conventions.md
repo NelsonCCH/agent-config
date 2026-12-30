@@ -33,6 +33,10 @@ Required properties:
 - The delivered app is a single self-contained HTML file: no backend, no CDN dependency that breaks offline.
 - Written in **TypeScript (strict)**, compiled into that single file (Nelson's decision, 2026-12-01: the agent writes
   the code, so strict types are cheap guardrails). Existing vanilla-JS apps are not converted unless he asks.
-- No frameworks unless he asks; CSS custom properties for theming.
+- A new app uses a mature UI library, bundled into the file by the build (`app-ux` "Stack"; his rule of 2026-12-30,
+  replacing "no frameworks unless he asks"). Colour schemes map onto the library's theme variables. Existing
+  hand-written apps are not converted unless he asks.
+- A motion on/off switch (his Windows reports reduced motion).
+- When a gallery style is applied, it becomes an extra set of schemes (or the default), and the switcher stays.
 - State in `localStorage` under a namespaced key; anything precious also gets a JSON export/import path, because
   localStorage is per-browser and disposable.

@@ -121,7 +121,9 @@ that only grow. So:
   too, so nobody pays to retry) and delete the bulk output and the copies.
 - Code that will be kept (project and app code, reusable scripts, scripts he asks for): load the `coding-discipline`
   skill first. One-off helper scripts you write for your own task are exempt. Planning, building or changing
-  anything a person operates (screens, forms, lists, menus, flows): load `app-ux` first, unasked.
+  anything a person operates (screens, forms, lists, menus, flows): load `app-ux` first, unasked. Two defaults he
+  should never have to repeat: an app used on a phone behaves like a native iOS app (he and his wife use iPhones), and
+  a mature, current UI library is looked for before any widget, layout or CSS effect is hand-written.
 - Scripts go to a file, never through a heredoc (a hook enforces it).
 - While background agents run, start every piece of work that does not depend on them; serialise only sessions that
   edit the same files. Never sit waiting.
@@ -147,7 +149,7 @@ Nelson maintains a lifelong **personal knowledge vault** — a folder of markdow
 
 **How to use it:**
 1. Read `_system/AGENTS.md` (how the vault works) and `_system/index.md` (the map). For anything personal, read `Self/Nelson — Profile.md` + the relevant facet.
-2. **Retrieval is agent-native** — no database or search server. You are the search engine: `grep` the frontmatter fields `aliases:` / `use_when:` / `tags:`, read the note's `> **Summary:**` line, then follow `[[wikilinks]]`.
+2. **Find notes by** `grep` on the frontmatter fields `aliases:` / `use_when:` / `tags:`, read the note's `> **Summary:**` line, then follow `[[wikilinks]]`.
 3. **You may write to it directly.** Nelson authorized agents to create and maintain notes with no draft/approval gate. Follow `_system/schema.md`, and always fill `aliases`, `use_when`, and `tags` so the next agent can find what you wrote. Keep it alive — when you learn something durable about Nelson or a topic, write it in.
 4. Standing rule from his profile: **never mention Nelson's parents, grandparents, or siblings.**
 

@@ -1,6 +1,6 @@
 ---
 name: design-language
-description: Nelson's design language and design process for anything visual he builds - phone apps, desktop and browser web apps, single-file HTML tools, always-on dashboards on a portrait monitor, 10-foot screens on a TV (the poker tournament timer), posters, slides and short reading pages. Holds what was learned building an 84-style design system (Design style repo) - how to give a screen a recognisable style, card hierarchy, signature objects, scenes and living paintings, ambient and interaction motion, asset sourcing, last-mile tuning, verification by screenshots and blind tests - plus per-surface rules for size, distance, density and input, and a log of the mistakes that cost time. Use when designing, restyling or reviewing any UI, page, poster or visual for Nelson, when choosing or applying a style from his gallery, when a screen "looks generic", "looks like every other app", "looks wrong" or "doesn't read" on a phone, desktop or TV, or when he asks how something should look. Holds the native app look too: use when he wants a web app to feel like an iOS app or a real app ("app 質感", "似樣"), or says one looks like an HTML mini-game or toy. Also holds the house UI conventions (multi-scheme colour switcher, single-file offline build, localStorage with export) that apply by default to every single-file HTML app of his, new or existing, whenever one is built or changed. Extends the frontend-design skill (that one is how to think; this one is what he has, likes, and has learned).
+description: Nelson's design language and design process for anything visual he builds - phone apps, desktop and browser web apps, single-file HTML tools, always-on dashboards on a portrait monitor, 10-foot screens on a TV (the poker tournament timer), posters, slides and short reading pages. Holds what was learned building an 84-style design system (Design style repo) - how to give a screen a recognisable style, card hierarchy, signature objects, scenes and living paintings, ambient and interaction motion, asset sourcing, last-mile tuning, verification by screenshots and blind tests - plus per-surface rules for size, distance, density and input, and a log of the mistakes that cost time. Use when designing, restyling or reviewing any UI, page, poster or visual for Nelson, when choosing or applying a style from his gallery, when a screen "looks generic", "looks like every other app", "looks wrong" or "doesn't read" on a phone, desktop or TV, or when he asks how something should look. Holds the native iOS app look, the default for every app used on a phone (home-screen web app, PWA), also when he wants "app 質感", "似樣", or says one looks like an HTML mini-game or toy. Also holds the house UI conventions (multi-scheme colour switcher, single-file offline build, localStorage with export) that apply by default to every single-file HTML app of his, new or existing, whenever one is built or changed. Extends the frontend-design skill (that one is how to think; this one is what he has, likes, and has learned).
 ---
 
 # Nelson's design language
@@ -47,8 +47,9 @@ before building or changing one; do not ask which project to copy from and do no
 1. **Name the surface(s)** and how the thing is used: device, viewing distance, input (touch, mouse, keyboard, remote,
    none), how long it stays open, light or dark room. Read the matching part of `references/surfaces.md`.
 2. **Name the job of each screen** in one sentence ("why did I open this?"). That sentence picks the hero card.
-3. **Pick a style with him, by eye.** Start from the gallery (84 recipes on 5 real apps); for a phone-first app with
-   ordinary content, the native app look is one of the candidates, and when he has asked for it, skip the gallery. Show 3-6 candidates on his
+3. **Pick a style with him, by eye.** An app used on a phone takes the native iOS look by default
+   (`references/native-app-look.md`): skip the gallery unless he asks for a style. Otherwise start from the gallery (84
+   recipes on 5 real apps). Show 3-6 candidates on his
    real content. His taste is in `references/nelson-taste.md`; reach for those families first.
 4. **Decide the structure before styling:** hero, key cards, the app's signature object, empty and done states.
 5. **Apply the recipe, then tune the last mile** per screen and per card (`references/style-and-identity.md`,
@@ -76,14 +77,15 @@ before building or changing one; do not ask which project to copy from and do no
 5. Cat Cam notes: a feed screen always uses band framing for any painting and never puts a picture over the video; it
    is a monitoring app, so less ornament than Life OS and calm motion; check phone and desktop.
 6. Last mile and verification (`references/verification.md`), then the house rules for his single-file apps
-   (`references/nelson-taste.md`: multi-scheme colour switcher, localStorage, offline).
+   (`references/house-ui-conventions.md`: multi-scheme colour switcher, localStorage, offline).
 
 ## Routes by task
 
 | Task | Read |
 |---|---|
 | Phone, desktop, browser, portrait dashboard, TV, poster, slides, reading page | `references/surfaces.md` |
-| He wants the feel of an iOS app or a real app, or says a web app looks like an HTML toy | `references/native-app-look.md`, with a starter in `assets/native-app/` |
+| Any app used on a phone (default), or he says a web app looks like an HTML toy | `references/native-app-look.md` |
+| Which UI library to build on, and when hand-written CSS is allowed | the `app-ux` skill, "Stack" |
 | Making a style read as itself; palettes, type, ornament level, card tiers, signature objects | `references/style-and-identity.md` |
 | Background paintings, full-screen vs band framing, living paintings, ambient and interaction motion | `references/pictures-and-motion.md` |
 | Where images, icons, kits and textures come from; generation costs; IP | `references/assets.md` |
@@ -101,5 +103,5 @@ before building or changing one; do not ask which project to copy from and do no
 - No Inter, no purple-gradient-on-white, no emoji as icons, no real brands, logos, characters or art from games and films.
 - Respect `prefers-reduced-motion` **and** give a visible motion switch: his own Windows has animation effects off, so
   without the switch he never sees any motion.
-- His single-file HTML apps follow the house rules in `references/nelson-taste.md` (multi-scheme colour switcher,
+- His single-file HTML apps follow `references/house-ui-conventions.md` (multi-scheme colour switcher,
   localStorage, export/import, offline).

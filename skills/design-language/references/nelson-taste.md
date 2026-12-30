@@ -32,20 +32,9 @@ previously liked styles that had been given a header poster)
 | Financial planning | desktop, phone | less ornament; stacked bars over donuts |
 | Project Baby, Project French, Project Go | phone and desktop | single-file HTML apps |
 
-## House conventions for his single-file HTML apps (apply by default, don't ask)
+## House conventions for his single-file HTML apps
 
-- **Multi-scheme colour switcher**, not a bare light/dark toggle. Canonical code: `Project Baby/app/ProjectBaby.html`
-  (`data-scheme` CSS block, `applyScheme` / `buildThemeMenu`). Light: `paper` (default), `sage`, `blue`, `blush`, `slate`,
-  `creme`, `cafe`, `menthe`; dark: `nuit`, `ocean`, `bordeaux`; plus `auto` following `prefers-color-scheme` live.
-  Schemes override only the brand and neutral layer; semantic colours stay fixed. Persist in localStorage under an
-  app-specific key; a no-flash inline `<script>` in `<head>` sets `data-scheme` before first paint; dark schemes also add
-  `documentElement.classList.add("dark")`; the menu shows three colour dots, a name and a subtitle per scheme.
-- When a gallery style is applied to one of these apps, the style becomes an extra set of schemes (or the default),
-  and the switcher stays.
-- Single file, no build step, no backend, works offline; vanilla JS and CSS custom properties.
-- State in localStorage under a namespaced key, plus JSON export/import for anything precious.
-- A motion on/off switch (his Windows reports reduced motion).
-- Code lines up to ~120 characters; no 80-column wrapping.
+See `house-ui-conventions.md` (apply by default, don't ask).
 
 ## Communication
 

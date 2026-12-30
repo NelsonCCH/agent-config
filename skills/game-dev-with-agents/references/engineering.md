@@ -24,7 +24,7 @@ learning curves, and nobody reads the code for pleasure.
   to have used it. Write the reason and the cost into the project's decision log either way.
 - Mitigate version churn: pin the major version, keep a short local doc of the API in the repo, let strict
   TypeScript reject the wrong syntax.
-- Exception: Nelson's single-file offline HTML apps stay vanilla JS + CSS (no build step, works offline).
+- Nelson's single-file offline HTML apps follow `design-language/references/house-ui-conventions.md`.
 
 ## 2. Structure rules
 
@@ -58,7 +58,7 @@ learning curves, and nobody reads the code for pleasure.
 | **Utility AI** (scored considerations x response curves) `[baseline]` | Tactical and strategic decisions in new games or new modes. Curves and weights live in JSON; log every decision's scores so an agent can debug "why did it do that" | Remakes that must reproduce the original AI (keep the original AI; add utility AI as a separate module behind a config switch) | Tuning curves needs sims plus Nelson's playtest; don't auto-tune on bot win rates (section 4) |
 | **GOAP / HTN** planners `[baseline]` | Multi-step goals ("gather troops -> march -> siege") that utility scoring handles badly | Single-step choices | Heavier; add only when utility AI visibly fails. The often-cited `yuka` library looked unmaintained in 2026; verify before using |
 | **Preact (or React) for UI** `[baseline]` | Menu-heavy games (lists, forms, dialogs, inventories): UI is rendered from state, so "data changed, screen didn't" bugs disappear | Games with a few HUD numbers | Boundary: UI reads state and sends commands, never mutates core state |
-| **Tailwind v4** `[baseline]` | Any game or app with a build step and a DOM UI. Removes the class-collision and rule-order traps we hit in big hand-written stylesheets `[proven: single-file apps]`; a lint rule banning arbitrary values (`w-[123px]`) enforces "no hardcoded pixels"; v4 tokens are CSS variables, so the house multi-scheme colour switcher still works | Single-file offline apps (house style) | Build step (esbuild / Vite) |
+| **Tailwind v4** `[baseline]` | Any game or app with a build step and a DOM UI. Removes the class-collision and rule-order traps we hit in big hand-written stylesheets `[proven: single-file apps]`; a lint rule banning arbitrary values (`w-[123px]`) enforces "no hardcoded pixels"; v4 tokens are CSS variables, so the house multi-scheme colour switcher still works | A UI library in use that brings its own styling | Build step (esbuild / Vite) |
 | **Phaser / PixiJS** for the game world `[proven: chakei uses its own canvas; Dragon Force 2 plans Phaser greybox]` | 2D world rendering: maps, sprites, effects | UI (that goes in the DOM, so it can be measured; section 4) | Headless Chromium screenshots of WebGL can come back blank without `preserveDrawingBuffer` or a rAF loop: add a blank-canvas gate |
 | **Zod + JSON/YAML** `[rule: Dragon Force 2]` | Always: every data, config, save and replay file | - | - |
 
