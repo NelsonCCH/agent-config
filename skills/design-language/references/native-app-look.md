@@ -78,6 +78,14 @@ target look, and copy them only where a library truly cannot be used.
 ## Things only a web app gets wrong
 
 - `viewport-fit=cover` and `env(safe-area-inset-*)`, or bars sit under the phone's home indicator.
+- **The blurred top (iOS 26 and later).** An app opened from the home screen gets a blur over the status bar and about 40 pt
+  below it. iOS draws a plain colour instead only when the element at the top centre, 4 px down, is `fixed` or `sticky`,
+  full width, over 10 px high, and has an opaque `background-color` of its own (not on a child, no `backdrop-filter`).
+  So pin a solid header or strip to `top: 0` on every screen, sheets that reach the top included, and scroll the document,
+  not an inner box. Leave out `black-translucent`: use `default` or no tag (it is read only when the icon is added, so a
+  change there means adding the icon again). A headless browser never shows the blur: check that element by script, then
+  ask Nelson to look. Source: github.com/rexdotsh/ios-pwa-top-blur; first used in Sakewa sommelier (2026-12-31, not yet
+  seen on his phone). In Heads Up Poker, with a see-through bar, a fixed box did not help; there content keeps 40 pt clear.
 - Form text under 16 px makes an iPhone zoom in on focus.
 - `100dvh`, not `100vh`. No sideways page scroll. Tap highlight off; hover effects only under `@media (hover: hover)`.
 - Keep the scroll position when he goes back. Give every main screen its own address, so back works. With hash
