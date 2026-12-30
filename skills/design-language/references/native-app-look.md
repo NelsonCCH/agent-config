@@ -60,7 +60,7 @@ target look, and copy them only where a library truly cannot be used.
 - **Translucent material** only on what floats over content (tab bar, action bar, round buttons on a photo), never on
   cards (HIG).
 - **Grouped list:** white rounded group, rows of 60 px or more, a chevron only when the row opens another page.
-- **Detail page:** picture to the very top of the screen, round translucent back button on it, content in a panel that
+- **Detail page:** picture from just under the status bar (iOS blurs one that runs beneath it, see "The blurred top"), round translucent back button on it, content in a panel that
   overlaps the picture by about 38 px, main action fixed at the bottom with its price or result in the label.
   Without a picture: back button, large title, then the item's key figure as the hero. In a wide window the sidebar stays.
 - **Bottom sheet** for a short side task; built on `<dialog>` for focus and Esc. One at a time, with a close button. Show
@@ -79,13 +79,19 @@ target look, and copy them only where a library truly cannot be used.
 
 - `viewport-fit=cover` and `env(safe-area-inset-*)`, or bars sit under the phone's home indicator.
 - **The blurred top (iOS 26 and later).** An app opened from the home screen gets a blur over the status bar and about 40 pt
-  below it. iOS draws a plain colour instead only when the element at the top centre, 4 px down, is `fixed` or `sticky`,
-  full width, over 10 px high, and has an opaque `background-color` of its own (not on a child, no `backdrop-filter`).
-  So pin a solid header or strip to `top: 0` on every screen, sheets that reach the top included, and scroll the document,
-  not an inner box. Leave out `black-translucent`: use `default` or no tag (it is read only when the icon is added, so a
-  change there means adding the icon again). A headless browser never shows the blur: check that element by script, then
-  ask Nelson to look. Source: github.com/rexdotsh/ios-pwa-top-blur; first used in Sakewa sommelier (2026-12-31, not yet
-  seen on his phone). In Heads Up Poker, with a see-through bar, a fixed box did not help; there content keeps 40 pt clear.
+  below it. Two things are needed to get a plain colour there instead:
+  1. **No `black-translucent`:** use `default` or no status-bar tag. With it the blur stays whatever the page does. The tag
+     is read only when the icon is added, so changing it means adding the icon again (check for data kept only on the
+     phone first, see the icon section).
+  2. **A solid bar or strip pinned to `top: 0`** on every screen, sheets that reach the top included: `fixed` or `sticky`,
+     full width, over 10 px high, with an opaque `background-color` of its own (not on a child, no `backdrop-filter`). iOS
+     looks at the top centre, 4 px down, so no pill or toast may sit there.
+
+  It does not matter whether the document or an inner box scrolls, so this is no reason to avoid a library with its own
+  scroll area. Ionic already pins `body` with a background, which should count by these rules; not confirmed on a phone.
+  A headless browser never shows the blur: check that element by script, then ask Nelson to look on his iPhone. Source:
+  github.com/rexdotsh/ios-pwa-top-blur (tested on iOS 27). First used in Sakewa sommelier (2026-12-30, not yet seen on
+  his phone). In Heads Up Poker, with a see-through bar, a fixed box did not help; there content keeps 40 pt clear.
 - Form text under 16 px makes an iPhone zoom in on focus.
 - `100dvh`, not `100vh`. No sideways page scroll. Tap highlight off; hover effects only under `@media (hover: hover)`.
 - Keep the scroll position when he goes back. Give every main screen its own address, so back works. With hash
