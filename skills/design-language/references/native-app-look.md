@@ -90,8 +90,8 @@ target look, and copy them only where a library truly cannot be used.
   It does not matter whether the document or an inner box scrolls, so this is no reason to avoid a library with its own
   scroll area. Ionic already pins `body` with a background, which should count by these rules; not confirmed on a phone.
   A headless browser never shows the blur: check that element by script, then ask Nelson to look on his iPhone. Source:
-  github.com/rexdotsh/ios-pwa-top-blur (tested on iOS 27). First used in Sakewa sommelier (2026-12-30, not yet seen on
-  his phone). In Heads Up Poker, with a see-through bar, a fixed box did not help; there content keeps 40 pt clear.
+  github.com/rexdotsh/ios-pwa-top-blur (tested on iOS 27). First used in Sakewa sommelier (2026-12-30, confirmed on
+  his iPhone). In Heads Up Poker, with a see-through bar, a fixed box did not help; there content keeps 40 pt clear.
 - Form text under 16 px makes an iPhone zoom in on focus.
 - `100dvh`, not `100vh`. No sideways page scroll. Tap highlight off; hover effects only under `@media (hover: hover)`.
 - Keep the scroll position when he goes back. Give every main screen its own address, so back works. With hash
