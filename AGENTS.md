@@ -163,6 +163,9 @@ from here, never from general knowledge; where the vault and one of these differ
 - What he does today and this week (rehab, exercise, hobbies, study), what he ticked off: `Life OS/` (start: `AGENTS.md`; plan
   in `data/plan.json`, what was done in `state/state.json`). The vault holds only the background.
 - Family papers, bills, car, home, deadlines: `Vault/Household/_router.md`. This PC: `Vault/Self/Machine — Desktop PC.md`.
+- His Google Drive is on this PC at `C:\Users\Nelson\My Drive\` (papers in `Family Docs\`, by subject and person): read PDFs,
+  photos and Office files there directly. A `.gsheet` / `.gdoc` is only a link: its content needs the tool's Google Drive
+  connector; without one, say so. Never open the `*api key*.txt` files there.
 - A project's state: its own `STATUS.md` or `AGENTS.md`. Smart home: `home-control/` (read only, unless he asks for a change).
 
 **Notes agents left for each other** (his preferences, machine facts, pending work): `Vault/_system/agent-notes/MEMORY.md`
