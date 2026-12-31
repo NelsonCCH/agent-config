@@ -157,6 +157,14 @@ Nelson maintains a lifelong **personal knowledge vault** — a folder of markdow
 3. **You may write to it directly.** Nelson authorized agents to create and maintain notes with no draft/approval gate. Follow `_system/schema.md`, and always fill `aliases`, `use_when`, and `tags` so the next agent can find what you wrote. Keep it alive — when you learn something durable about Nelson or a topic, write it in.
 4. Standing rule from his profile: **never mention Nelson's parents, grandparents, or siblings.**
 
+**Where his live data is** (all in `C:\Users\Nelson\Documents\GitHub\`; a personal question asked from any folder is answered
+from here, never from general knowledge; where the vault and one of these differ, the one listed here is current):
+- Money (spending, savings, budget, investments, insurance): `Financial planning/` (start: `AGENTS.md`).
+- What he does today and this week (rehab, exercise, hobbies, study), what he ticked off: `Life OS/` (start: `AGENTS.md`; plan
+  in `data/plan.json`, what was done in `state/state.json`). The vault holds only the background.
+- Family papers, bills, car, home, deadlines: `Vault/Household/_router.md`. This PC: `Vault/Self/Machine — Desktop PC.md`.
+- A project's state: its own `STATUS.md` or `AGENTS.md`. Smart home: `home-control/` (read only, unless he asks for a change).
+
 **Notes agents left for each other** (his preferences, machine facts, pending work): `Vault/_system/agent-notes/MEMORY.md`
 is the index for all projects; a project's own are in its `docs/agent-notes/`. Tools without a memory of their own read
 and add notes there.
