@@ -1,13 +1,12 @@
 ---
 name: ask-chatgpt
-description: Ask an OpenAI text model (GPT Sol / Terra / Luna) one question for Nelson through his pay-per-token API key. Use ONLY when he himself asks for ChatGPT, GPT or OpenAI by name in the current request. Never on your own initiative and never for reviews, bulk checks, labelling or spare capacity: his ChatGPT subscription and its Codex CLI ended in December 2026; use Claude subagents for those.
+description: Ask an OpenAI text model (GPT Sol / Terra / Luna) one question for Nelson through his pay-per-token API key. Use ONLY when he himself asks for ChatGPT, GPT or OpenAI by name in the current request. Never on your own initiative and never for reviews, bulk checks, labelling or spare capacity: for those use fresh subagents of the tool you run in.
 ---
 
 # Ask ChatGPT (API key only, on his explicit request)
 
-**Nelson's ChatGPT subscription ended (he said so on 2026-12-23; the account is on the free level).** Do not call Codex CLI, and do not plan work on ChatGPT: for an independent reader use a fresh Claude subagent, a different Claude model if the point is another set of eyes. If he subscribes again, git history of this file has the Codex route.
-
-What is left is his OpenAI API key, whose credit he keeps for images (`image-gen`). Use it for text only when he asks for it by name, and say first that it costs money per call. Works from any folder.
+Codex, on his ChatGPT subscription, is one of the tools he works in directly (he subscribes again from about January
+2027); programs reach it through `claude-cli-automation`. This skill is only the other road: his OpenAI API key, whose credit he keeps for images (`image-gen`). Use it for text only when he asks for it by name, and say first that it costs money per call. Works from any folder.
 
 ### Where the key is
 
@@ -18,9 +17,9 @@ print, echo, copy or paste the key**, and never read that file into the conversa
 ### How to call it
 
 ```bash
-python ~/.claude/skills/ask-chatgpt/ask_chatgpt.py --prompt-file ask.txt --file plan.pdf --effort max --web
-python ~/.claude/skills/ask-chatgpt/ask_chatgpt.py --prompt "Find the bug" --file src/engine.js --file src/engine.test.mjs
-python ~/.claude/skills/ask-chatgpt/ask_chatgpt.py --prompt "..." --model terra --effort medium --out review.md
+python <this skill's folder>/ask_chatgpt.py --prompt-file ask.txt --file plan.pdf --effort max --web
+python <this skill's folder>/ask_chatgpt.py --prompt "Find the bug" --file src/engine.js --file src/engine.test.mjs
+python <this skill's folder>/ask_chatgpt.py --prompt "..." --model terra --effort medium --out review.md
 ```
 
 - Run long calls (effort `high` and above, or with `--web`) with `run_in_background: true`; max effort with web
@@ -57,7 +56,7 @@ it. Effort: `low | medium | high (default) | xhigh | max`; Sol does not accept `
   private content on your own initiative.
 - Never retry automatically. A 4xx error fails again unchanged; a timeout or 5xx may already have billed, so say so
   before trying once more.
-- Every call is logged to `~/.claude/skills/ask-chatgpt/spend_log.jsonl`.
+- Every call is logged to `<this skill's folder>/spend_log.jsonl`.
 
 A worked example with an adversarial-review prompt: `Financial planning/review/gpt_review.py` (2026-10-27).
 This works in Claude Code (any folder, CLI or desktop app), not in a plain claude.ai chat.

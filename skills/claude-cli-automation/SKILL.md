@@ -1,11 +1,25 @@
 ---
 name: claude-cli-automation
-description: How to call Claude programmatically on Nelson's machine through the local `claude` CLI on his Max subscription instead of the paid Anthropic API - the subprocess pattern, flags, failure modes (session/rate limits, auth, turn limits), CLI-primary/API-fallback architecture and the reference implementation to copy, plus how to spend his monthly API credit on batch jobs (calibrate first, cost levers, balance and spend cap). Use whenever a project, script, pipeline or app on this machine needs to call Claude/an LLM from code, batch-process items with Claude, choose between the CLI and the API, or fan out many subagents in a session (one per drawing, file or chapter).
+description: How a program on Nelson's machine calls an AI model through a subscription CLI (`claude`, or `codex` for ChatGPT) instead of a paid API, behind one module so the vendor can be swapped - the subprocess pattern, flags, failure modes (session/rate limits, auth, turn limits), CLI-primary/API-fallback architecture and the reference implementation to copy, plus how to spend his monthly API credit on batch jobs (calibrate first, cost levers, balance and spend cap). Use whenever a project, script, pipeline or app on this machine needs to call Claude, ChatGPT or any LLM from code, batch-process items, choose between the CLI and the API, or fan out many subagents in a session (one per drawing, file or chapter).
 ---
 
 # Use the local `claude` CLI for cheap automation (Max subscription)
 
 When building any project on this machine that calls Claude programmatically, **default to subprocess'ing the local `claude` CLI** instead of the Anthropic API. The user's Max subscription covers CLI calls (effectively free at the margin); the API costs real money. The exception is the monthly API credit (next-but-last section): spend it on batch jobs rather than let it lapse.
+
+## Both vendors, one module
+Nelson moves between Claude and ChatGPT, so a program never spells a vendor's command in its own logic. One module per
+vendor offers the same small function (prompt, optional images and JSON schema in; text or data, model and usage out),
+and one config value picks it. Models are named by role in config (`strong`, `cheap`), mapped per vendor. Examples:
+`Project Crochet/tools/wishes_ai.py` with `tools/ai.json`; `Poker Play History/poker-coach/src/coaching/cli.py`.
+Prompts, thresholds and judges tuned on one vendor are measured again before the other is trusted with them.
+
+Codex's counterpart of the call below (flags from `codex exec --help`, 0.172.0):
+`codex exec --ephemeral --ignore-user-config --skip-git-repo-check -s read-only -C <empty folder> --json -o answer.txt -`
+with the prompt on stdin; `--output-schema FILE` forces the answer's shape, `-i` adds an image, `-m` picks the model,
+`-c model_reasoning_effort=high` the effort. Always pass `-s`: his own config gives full access. Run it from an empty
+folder, or it follows that project's `AGENTS.md`. A used-up plan answers with a usage-limit error naming the reset
+time: stop, do not retry.
 
 ## When this applies
 - Project runs on this machine (CI runners, Docker containers, and remote servers won't have the user's Max session and need the API path)
@@ -123,7 +137,7 @@ tokens (subagents plus a main thread that grew to 790k context) before this was 
 
 ## Usage limits and heavy windows
 - Fable usage counts toward the overall Claude weekly limit (its separate bar notwithstanding): never suggest Fable to
-  save quota. When weekly usage is high, offload to the API credit (his ChatGPT subscription ended 2026-12-23).
+  save quota. When weekly usage is high, offload to the API credit or to Codex when that subscription is active.
 - When he opens a big budget window, run independent workstreams in parallel, still pilot before scaling, give every
   iterating workstream a stop rule, and give each new job of more than a few rounds to a fresh session or subagent: a
   reused long session re-reads its huge context every turn and costs several times more (a past project, 2026-12-05).

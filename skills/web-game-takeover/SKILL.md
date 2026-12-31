@@ -25,7 +25,7 @@ Talk to Nelson in Traditional Chinese (書面語); everything written to disk st
 ## Step 1. Capture
 
 ```
-python "%USERPROFILE%\.claude\skills\web-game-takeover\web_takeover.py" https://the-game.example.dev --out "C:\Users\Nelson\Games\<name>"
+python "<this skill's folder>\web_takeover.py" https://the-game.example.dev --out "C:\Users\Nelson\Games\<name>"
 ```
 
 Needs Python 3.11+ and Playwright for Python with Chromium (both installed on this PC; elsewhere:

@@ -17,11 +17,11 @@ read the file into the conversation; just run the script. (The same file also ho
 ## How to generate
 
 ```bash
-python ~/.claude/skills/image-gen/gen_image.py --prompt "..."            # 1024x1024, medium, ~$0.02
-python ~/.claude/skills/image-gen/gen_image.py --prompt-file prompt.txt --size 1536x1024 --quality high
-python ~/.claude/skills/image-gen/gen_image.py --prompt "change X" --ref input.jpg   # edit / use references
-python ~/.claude/skills/image-gen/gen_image.py --prompt "..." --background transparent   # sticker / icon / cut-out
-python ~/.claude/skills/image-gen/gen_image.py --estimate --prompt "..." --quality high  # price only, free
+python <this skill's folder>/gen_image.py --prompt "..."            # 1024x1024, medium, ~$0.02
+python <this skill's folder>/gen_image.py --prompt-file prompt.txt --size 1536x1024 --quality high
+python <this skill's folder>/gen_image.py --prompt "change X" --ref input.jpg   # edit / use references
+python <this skill's folder>/gen_image.py --prompt "..." --background transparent   # sticker / icon / cut-out
+python <this skill's folder>/gen_image.py --estimate --prompt "..." --quality high  # price only, free
 ```
 
 - Default output: `~/Pictures/claude-images/<time>-<slug>.png` (or `--out PATH`). After saving, **look at the image
@@ -45,7 +45,7 @@ python ~/.claude/skills/image-gen/gen_image.py --estimate --prompt "..." --quali
   "an isolated subject". The script checks real alpha and warns.
 - Put specific details in the prompt (subject, style, composition, lighting, text to render in quotes). Ask Nelson
   one question only if the request is genuinely ambiguous; otherwise make a good first image and offer variations.
-- Every call is logged to `~/.claude/skills/image-gen/spend_log.jsonl` (cost from the API's usage block). Tell
+- Every call is logged to `<this skill's folder>/spend_log.jsonl` (cost from the API's usage block). Tell
   Nelson the cost of what you made.
 - Prices checked 2026-12-02 (2.6, unchanged from 2.5). A newer version prints a warning until `PRICE` /
   `CHECKED_VERSIONS` in `gen_image.py` are updated from https://developers.openai.com/api/docs/pricing.

@@ -1,7 +1,18 @@
 # claude-config
 
-Nelson's personal Claude Code configuration: the global `CLAUDE.md` and his own skills. This repo is the single source
-of truth, with git history as the record of changes.
+Nelson's shared setup for every coding agent he uses (Claude Code and Codex): the global rules, his own skills and the
+hooks. This repo is the single source of truth, with git history as the record of changes.
+
+| | Source here | Claude Code reads | Codex reads |
+|---|---|---|---|
+| Rules | `AGENTS.md` | `CLAUDE.md`, one line importing it | `~/.codex/AGENTS.md`, a generated copy (Codex has no import) |
+| Skills | `skills/` | `~/.claude/skills/<name>` links | `~/.agents/skills/<name>` links |
+| Hooks | `hooks/`, listed in `hooks/hooks.json` | `~/.claude/settings.json` | `~/.codex/hooks.json`, through `hooks/codex_adapter.py` |
+
+**Codex:** `python install_codex.py` (again after a new skill or a change to `hooks.json`). The rules copy refreshes
+itself at every session start of either tool (`hooks/sync_codex_rules.py`). Codex runs a hook only after Nelson trusted
+it once with `/hooks`, and asks again when its entry changes. Tests: `python -m pytest -q tests`. Not carried over: the
+`files-worker` agent and the vault snapshot at session end.
 
 **This repo is public.** Never put passwords, keys, tokens or private personal data in it. Commits use the GitHub
 noreply address.
@@ -16,7 +27,7 @@ noreply address.
   Edits on the Mac are edits to this repo; commit and push from there. Added 2026-12-17 for piano play.
 - **In cloud sessions (claude.ai/code):** the environment's setup script (`cloud-setup.sh`, pasted into the cloud
   environment settings) clones this repo at the start of every session and runs `cloud-install.sh`, which copies
-  `CLAUDE.md`, `skills/` and `hooks/` into `~/.claude` and installs the hooks. Only `cloud-setup.sh` is pasted, so
+  `AGENTS.md`, `CLAUDE.md`, `skills/` and `hooks/` into `~/.claude` and installs the hooks. Only `cloud-setup.sh` is pasted, so
   changes to anything else need no re-paste. If the clone fails, it writes a warning `CLAUDE.md` so the session reports it. Verified 2026-12-01.
 - **Hooks** (`hooks/`): rules enforced by machine rather than by memory. `hooks.json` lists them; `install_hooks.py`
   merges that list into `~/.claude/settings.json` (on the PC `~/.claude/hooks` is a junction to `hooks/`; re-run

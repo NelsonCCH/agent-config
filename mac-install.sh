@@ -43,4 +43,5 @@ done
 if [ -z "$PY" ]; then echo "claude-config: need Python 3.11+ for the hooks: brew install python@3.12, then run this again" >&2; exit 1; fi
 "$PY" "$SRC/hooks/install_hooks.py" "$PY"
 echo "claude-config: linked CLAUDE.md, $(ls -d "$SRC"/skills/*/ | wc -l | tr -d ' ') skills, hooks and agents into $DEST"
+if [ -d "$HOME/.codex" ]; then "$PY" "$SRC/install_codex.py"; fi
 echo "Not on the Mac: game-design (private repo), his vault, PC-only memory. Restart Claude to load the changes."

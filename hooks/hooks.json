@@ -3,6 +3,10 @@
     {
       "matcher": "startup|resume|clear|compact",
       "hooks": [{"type": "command", "command": "PYTHON \"$HOME/.claude/hooks/session_status.py\"", "shell": "bash", "timeout": 15}]
+    },
+    {
+      "matcher": "startup",
+      "hooks": [{"type": "command", "command": "PYTHON \"$HOME/.claude/hooks/sync_codex_rules.py\"", "shell": "bash", "timeout": 15}]
     }
   ],
   "PreToolUse": [

@@ -5,11 +5,11 @@ runtime from ~/.config/kukumari/api_keys.env (line OPENAI_API_KEY=...) or the OP
 it is never printed or written anywhere. Every call (ok or failed) appends one row to spend_log.jsonl next to this
 script, so spending stays visible.
 
-  python ~/.claude/skills/image-gen/gen_image.py --prompt "a watercolour fox in snow"
-  python ~/.claude/skills/image-gen/gen_image.py --prompt-file p.txt --size 1536x1024 --quality high --out fox.png
-  python ~/.claude/skills/image-gen/gen_image.py --prompt "make the sky orange" --ref photo.jpg      # edit
-  python ~/.claude/skills/image-gen/gen_image.py --prompt "a sticker of a cat" --background transparent
-  python ~/.claude/skills/image-gen/gen_image.py --estimate --prompt "..." --quality high           # cost only, free
+  python <this skill's folder>/gen_image.py --prompt "a watercolour fox in snow"
+  python <this skill's folder>/gen_image.py --prompt-file p.txt --size 1536x1024 --quality high --out fox.png
+  python <this skill's folder>/gen_image.py --prompt "make the sky orange" --ref photo.jpg      # edit
+  python <this skill's folder>/gen_image.py --prompt "a sticker of a cat" --background transparent
+  python <this skill's folder>/gen_image.py --estimate --prompt "..." --quality high           # cost only, free
 
 Rules baked in (from Project Katamari docs/api/openai_images.md): explicit size / quality / background (never
 `auto`), never an automatic retry (a timeout may already have billed), refuse a call whose estimate is above
