@@ -7,7 +7,7 @@ straight in the code.
 
 - Fires after Edit/Write/MultiEdit on a UI file (.tsx, .jsx, .vue, .svelte, .html, .css, .scss).
 - Silent when the transcript shows the app-ux skill already loaded, or this reminder already given.
-- Silent inside the claude-config repo itself.
+- Silent inside the agent-config repo itself.
 - Never blocks; always exits 0. Off switch: env CLAUDE_UI_SKILL_CHECK=0.
 """
 import json
@@ -32,7 +32,7 @@ def main() -> None:
     transcript_path = str(data.get("transcript_path") or "")
     if Path(fp).suffix.lower() not in UI_EXT:
         return
-    if "claude-config" in fp.replace("\\", "/"):
+    if re.search(r"/(agent|claude)-config/", fp.replace("\\", "/")):  # the second is its old name
         return
     transcript = Path(transcript_path)
     if transcript.is_file():

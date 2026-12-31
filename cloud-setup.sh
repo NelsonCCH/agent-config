@@ -6,8 +6,8 @@
 # CLAUDE_CONFIG_TOKEN is used only if the repo is ever made private again.
 # On failure it does not block the session; it writes a warning CLAUDE.md so the agent tells Nelson at once.
 
-REPO="NelsonCCH/claude-config"
-DEST="/tmp/claude-config"
+REPO="NelsonCCH/agent-config"
+DEST="/tmp/agent-config"
 mkdir -p "$HOME/.claude/skills"
 rm -rf "$DEST"
 
@@ -21,7 +21,7 @@ if ERR=$(git clone --quiet --depth 1 "$URL" "$DEST" 2>&1) && ERR=$(bash "$DEST/c
   echo "$ERR"
 else
   ERR="${ERR//$CLAUDE_CONFIG_TOKEN/***}"
-  echo "claude-config: clone FAILED: $ERR"
+  echo "agent-config: clone FAILED: $ERR"
   cat > "$HOME/.claude/CLAUDE.md" <<EOF
 # WARNING: Nelson's personal config did not load
 The cloud setup script could not clone or install ${REPO} (error: ${ERR}).

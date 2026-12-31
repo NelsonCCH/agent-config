@@ -11,10 +11,10 @@ Markdown inside the project. A file only one tool reads (`CLAUDE.md`, `~/.codex/
 pointer or a generated copy, never the only place something is written. A program that calls a model does it behind
 one replaceable module.
 
-This file and Nelson's own skills live in the **public** repo `C:\Users\Nelson\Documents\GitHub\claude-config`; its
+This file and Nelson's own skills live in the **public** repo `C:\Users\Nelson\Documents\GitHub\agent-config`; its
 `README.md` says how each tool loads them. Edit them there, then commit and push without asking (his standing
 permission for this repo), so every session gets the change. Never put passwords, keys, tokens or private personal data
-in that repo. Before adding or changing a rule or a skill, load the `claude-config` skill (where each kind of rule
+in that repo. Before adding or changing a rule or a skill, load the `agent-config` skill (where each kind of rule
 belongs, skill principles, workflow).
 
 ## Language

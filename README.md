@@ -1,4 +1,4 @@
-# claude-config
+# agent-config
 
 Nelson's shared setup for every coding agent he uses (Claude Code and Codex): the global rules, his own skills and the
 hooks. This repo is the single source of truth, with git history as the record of changes.
@@ -14,6 +14,9 @@ itself at every session start of either tool (`hooks/sync_codex_rules.py`). Code
 it once with `/hooks`, and asks again when its entry changes. Tests: `python -m pytest -q tests`. Not carried over: the
 `files-worker` agent and the vault snapshot at session end.
 
+**Old name:** `claude-config` until 2026-12-31. GitHub forwards the old address, and on the PC a link at the old path keeps the
+boot task "Claude Remote" and older sessions working.
+
 **This repo is public.** Never put passwords, keys, tokens or private personal data in it. Commits use the GitHub
 noreply address.
 
@@ -21,7 +24,7 @@ noreply address.
   `~/.claude/skills/<name>` is a junction to `skills/<name>` here, so edits made on the PC are edits to this repo.
   Commit and push after each change (Nelson's standing permission, 2026-12-01).
 - **On his MacBook:** same model as the PC, with symlinks instead of junctions: clone this repo to
-  `~/Documents/GitHub/claude-config` and run `bash mac-install.sh` (idempotent; re-run after a new skill appears). It
+  `~/Documents/GitHub/agent-config` and run `bash mac-install.sh` (idempotent; re-run after a new skill appears). It
   writes the absolute path of a Python 3.11+ (e.g. Homebrew `python3.12`) into the hook commands, since `python3` on
   a Mac may be older and the hooks need `tomllib`.
   Edits on the Mac are edits to this repo; commit and push from there. Added 2026-12-17 for piano play.

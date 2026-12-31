@@ -39,7 +39,7 @@ def main() -> None:
     settings_path.parent.mkdir(parents=True, exist_ok=True)
     settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     count = sum(len(g["hooks"]) for groups in shared.values() for g in groups)
-    print(f"claude-config: installed {count} hooks and {len(ENV)} environment variable into {settings_path}")
+    print(f"agent-config: installed {count} hooks and {len(ENV)} environment variable into {settings_path}")
 
 
 if __name__ == "__main__":

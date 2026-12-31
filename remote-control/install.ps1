@@ -24,7 +24,7 @@ $task = @{
     Trigger     = $trigger
     Principal   = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType S4U -RunLevel Limited
     Settings    = New-ScheduledTaskSettingsSet @settings
-    Description = 'Claude Code Remote Control before sign-in (repo claude-config, remote-control/service.ps1)'
+    Description = 'Claude Code Remote Control before sign-in (repo agent-config, remote-control/service.ps1)'
 }
 Register-ScheduledTask @task -Force | Out-Null
 Start-ScheduledTask -TaskName $name

@@ -1,12 +1,12 @@
 ---
-name: claude-config
+name: agent-config
 description: How Nelson's agent setup (Claude Code and Codex) is organised and changed - where a rule, lesson or preference belongs (global AGENTS.md, a skill, a project's AGENTS.md, memory, a hook, his vault), the principles every skill of his follows, and the workflow to add, edit, retire or test a skill so it reaches both his PC and cloud sessions. Use when creating, editing, splitting, merging or deleting one of his skills or his global AGENTS.md / CLAUDE.md; when he says "always do X", "from now on", "remember this for every project" or "add a rule"; when a lesson learned in one project might apply to others; or when reviewing his skills for overlap or staleness.
 ---
 
 # Nelson's agent config: where things go and how to change them
 
-The single source is the **public** GitHub repo `NelsonCCH/claude-config`, cloned at
-`C:\Users\Nelson\Documents\GitHub\claude-config` (see its `README.md`). It holds the global rules (`AGENTS.md`) and his own
+The single source is the **public** GitHub repo `NelsonCCH/agent-config`, cloned at
+`C:\Users\Nelson\Documents\GitHub\agent-config` (see its `README.md`). It holds the global rules (`AGENTS.md`) and his own
 skills. Nothing private goes in: no passwords, keys, tokens, personal data, or material copied from paid books.
 
 - **PC, Claude Code:** `~/.claude/CLAUDE.md` imports the repo's `CLAUDE.md`, whose one line imports `AGENTS.md`; each
@@ -49,7 +49,7 @@ trigger or misbehaving: that loop costs far more than a skill of his is worth.
 
 1. Edit inside the repo (on the PC the junction means editing `~/.claude/skills/<name>` is the same thing).
 2. **New skill on the PC:** create the junction, or the PC will not see it:
-   `New-Item -ItemType Junction -Path "$HOME\.claude\skills\<name>" -Target "C:\Users\Nelson\Documents\GitHub\claude-config\skills\<name>"`,
+   `New-Item -ItemType Junction -Path "$HOME\.claude\skills\<name>" -Target "C:\Users\Nelson\Documents\GitHub\agent-config\skills\<name>"`,
    then `python install_codex.py` for Codex.
 3. **Retire a skill:** delete its folder and its junction; git history keeps it. Remove pointers to it from other
    skills and `AGENTS.md` (grep the repo for its name).

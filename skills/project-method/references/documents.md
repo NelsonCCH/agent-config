@@ -153,7 +153,7 @@ When Nelson asks to adopt this set in a running project:
 5. Check with a fresh agent given only the always-read files: can it say where we are, what comes next, and how the
    part it would work on serves the main flow? If not, fix the map before deleting more.
 
-## Hooks that enforce this (claude-config `hooks/`)
+## Hooks that enforce this (agent-config `hooks/`)
 
 - `session_status.py` (SessionStart, also after compaction): injects `STATUS.md` when the repo has one.
 - `stop_check.py` (Stop): reminds once when this session committed but did not update `STATUS.md`, when a new

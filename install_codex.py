@@ -18,11 +18,11 @@ import sys
 from pathlib import Path
 from typing import Any, cast
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).absolute().parent  # not resolved: the path as it was called goes into hooks.json
 CODEX = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 SKILLS = Path.home() / ".agents" / "skills"
 ELSEWHERE = {"game-design": Path.home() / "Documents" / "Game Design Library" / "handbook"}  # private repo
-MARK = "<!-- Generated from claude-config/AGENTS.md by install_codex.py. Edit it there, never here. -->\n\n"
+MARK = "<!-- Generated from agent-config/AGENTS.md by install_codex.py. Edit it there, never here. -->\n\n"
 MATCHERS = {"Bash|PowerShell": "Bash", "Edit|Write|MultiEdit": "apply_patch"}
 DOC_BYTES = 131072
 
@@ -33,7 +33,7 @@ def rules() -> None:
         return  # no Codex here
     target, text = CODEX / "AGENTS.md", MARK + source.read_text(encoding="utf-8")
     old = target.read_text(encoding="utf-8") if target.is_file() else ""
-    if old and not old.startswith(MARK[:40]):
+    if old and not old.startswith("<!-- Generated from "):
         raise SystemExit(f"{target} was written by hand: move what it says into {source}, delete it, run again")
     if old != text:
         target.write_text(text, encoding="utf-8", newline="\n")

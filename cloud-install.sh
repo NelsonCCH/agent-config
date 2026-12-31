@@ -8,5 +8,5 @@ cp "$SRC/AGENTS.md" "$SRC/CLAUDE.md" "$HOME/.claude/"  # CLAUDE.md is one line t
 cp -r "$SRC/skills/." "$HOME/.claude/skills/"
 cp "$SRC"/hooks/*.py "$HOME/.claude/hooks/"
 cp "$SRC"/agents/*.md "$HOME/.claude/agents/"
-echo "claude-config: installed CLAUDE.md and $(ls "$SRC/skills" | wc -l) skills"
+echo "agent-config: installed CLAUDE.md and $(ls "$SRC/skills" | wc -l) skills"
 python3 "$SRC/hooks/install_hooks.py" python3

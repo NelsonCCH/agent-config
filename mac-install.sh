@@ -1,7 +1,7 @@
 #!/bin/bash
 # Set up Nelson's Claude config on a Mac the same way as on his PC: ~/.claude points INTO this repo (symlinks), so an
 # edit made on the Mac is an edit to the repo; commit and push from here as on the PC. Idempotent: run again any time
-# (e.g. after a new skill appears in the repo). Usage, from anywhere:  bash ~/Documents/GitHub/claude-config/mac-install.sh
+# (e.g. after a new skill appears in the repo). Usage, from anywhere:  bash ~/Documents/GitHub/agent-config/mac-install.sh
 # Needs: git and Python 3.11+ for the hooks (brew install python@3.12; the script finds it). Existing non-link files in ~/.claude are moved to
 # ~/.claude/backup-<time>/ instead of being overwritten.
 set -e
@@ -40,8 +40,8 @@ for c in python3.13 python3.12 python3.11 python3 /opt/homebrew/bin/python3.13 /
   p="$(command -v "$c" 2>/dev/null)" || continue
   if "$p" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then PY="$p"; break; fi
 done
-if [ -z "$PY" ]; then echo "claude-config: need Python 3.11+ for the hooks: brew install python@3.12, then run this again" >&2; exit 1; fi
+if [ -z "$PY" ]; then echo "agent-config: need Python 3.11+ for the hooks: brew install python@3.12, then run this again" >&2; exit 1; fi
 "$PY" "$SRC/hooks/install_hooks.py" "$PY"
-echo "claude-config: linked CLAUDE.md, $(ls -d "$SRC"/skills/*/ | wc -l | tr -d ' ') skills, hooks and agents into $DEST"
+echo "agent-config: linked CLAUDE.md, $(ls -d "$SRC"/skills/*/ | wc -l | tr -d ' ') skills, hooks and agents into $DEST"
 if [ -d "$HOME/.codex" ]; then "$PY" "$SRC/install_codex.py"; fi
 echo "Not on the Mac: game-design (private repo), his vault, PC-only memory. Restart Claude to load the changes."

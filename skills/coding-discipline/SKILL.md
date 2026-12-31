@@ -9,7 +9,7 @@ For code that will be kept. One-off helper scripts an agent writes for its own t
 proportion and "good enough" are in the global `CLAUDE.md` and are not repeated here. Reviewed item by item with Nelson
 on 2026-12-02.
 
-**Enforced by hooks, not by memory** (`claude-config/hooks/`, on his PC and in cloud sessions): a commit that deletes
+**Enforced by hooks, not by memory** (`agent-config/hooks/`, on his PC and in cloud sessions): a commit that deletes
 or loosens tests, adds error-silencing comments or changes check settings is sent back until its message explains why;
 a session cannot end with leftover processes (the `python.exe` processes of his home-control project, catcam/ included, always run: never stop
 or report them), stray new files, or edited code and no test run without saying so. When a
