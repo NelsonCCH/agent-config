@@ -14,12 +14,28 @@ and one config value picks it. Models are named by role in config (`strong`, `ch
 `Project Crochet/tools/wishes_ai.py` with `tools/ai.json`; `Poker Play History/poker-coach/src/coaching/cli.py`.
 Prompts, thresholds and judges tuned on one vendor are measured again before the other is trusted with them.
 
+**The switch:** with the environment variable `AI_CLI=codex` his programs answer through Codex, without it through
+`claude`. A program that already calls `claude --print` needs one line: start `codex_as_claude.py` (in this skill's folder,
+from Python by `~/.agents/skills/claude-cli-automation/`) in its place; it takes the same flags and prints the same JSON.
+Its docstring says what differs. In use: Poker coach, Thesis monitor, Sakewa's tuning server, Lattice's scripts.
+
 Codex's counterpart of the call below (flags from `codex exec --help`, 0.172.0):
 `codex exec --ephemeral --ignore-user-config --skip-git-repo-check -s read-only -C <empty folder> --json -o answer.txt -`
 with the prompt on stdin; `--output-schema FILE` forces the answer's shape, `-i` adds an image, `-m` picks the model,
 `-c model_reasoning_effort=high` the effort. Always pass `-s`: his own config gives full access. Run it from an empty
 folder, or it follows that project's `AGENTS.md`. A used-up plan answers with a usage-limit error naming the reset
 time: stop, do not retry.
+
+Seen live on 2026-12-31 (`wishes_ai_codex.py` and `codex_as_claude.py` hold the working command lines):
+- `~/.codex/AGENTS.md` is read whatever the flags say, so the prompt's first line says that a program is asking and rules
+  about talking with a person do not apply. Without it answers come back in Chinese.
+- `-c model_instructions_file="<file>"` is the system prompt. Pictures (`-i`) arrive in order and before the text: name
+  them there ("Picture 1 is ...").
+- `-s workspace-write` changes nothing on Windows without `-c windows.sandbox="unelevated"`.
+- Its own tools are switched off one by one with `--disable` (`shell_tool`, `unified_exec`, `apps` ...); an MCP server for one call
+  is `-c mcp_servers.<name>.command=...` with `default_tools_approval_mode="approve"`.
+- `--json` prints one event a line: the answer is the last `agent_message`, valid only when `turn.completed` (tokens) follows.
+  The model is not named, no price is told, and every call carries about 12k input tokens of its own.
 
 ## When this applies
 - Project runs on this machine (CI runners, Docker containers, and remote servers won't have the user's Max session and need the API path)

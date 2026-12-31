@@ -157,6 +157,10 @@ Nelson maintains a lifelong **personal knowledge vault** — a folder of markdow
 3. **You may write to it directly.** Nelson authorized agents to create and maintain notes with no draft/approval gate. Follow `_system/schema.md`, and always fill `aliases`, `use_when`, and `tags` so the next agent can find what you wrote. Keep it alive — when you learn something durable about Nelson or a topic, write it in.
 4. Standing rule from his profile: **never mention Nelson's parents, grandparents, or siblings.**
 
+**Notes agents left for each other** (his preferences, machine facts, pending work): `Vault/_system/agent-notes/MEMORY.md`
+is the index for all projects; a project's own are in its `docs/agent-notes/`. Tools without a memory of their own read
+and add notes there.
+
 ## Nelson's code projects — know what he's built (reuse-first)
 
 He does not write or read the code in his own AI-built projects, so his familiarity with a language and readability
